@@ -1,0 +1,32 @@
+import pgzrun
+from random import randint
+
+HEIGHT=400
+WIDTH=400
+centre=(WIDTH//2,HEIGHT//2)
+
+
+def draw():
+    screen.clear()
+    r=255
+    g=200
+    b=randint(120,160)
+
+    width=WIDTH//3
+    height=HEIGHT//3
+    
+    rect=Rect((0,0),(width,height))
+    rect.center=centre
+    screen.draw.rect(rect,(r,g,b))
+
+    r-=20
+    g+=10
+    b+=20
+
+
+def on_mouse_down(pos):
+    global centre
+    centre=pos
+
+pgzrun.go()
+
